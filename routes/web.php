@@ -39,17 +39,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::resource('attractions', AdminAttractionController::class);
     Route::resource('accommodations', AdminAccommodationController::class);
     Route::resource('users', UserController::class);
-    
+
     // Add new routes
     Route::resource('provinces', AdminProvinceController::class);
     Route::resource('reviews', AdminReviewController::class);
 });
 
 require __DIR__.'/auth.php';
-
-Route::get('/phpinfo', function() {
-    return response(phpinfo())->header('Content-Type', 'text/plain');
-});
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/provinces', [ProvinceController::class, 'index'])->name('provinces.index');
